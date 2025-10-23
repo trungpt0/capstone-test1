@@ -1,0 +1,157 @@
+{
+  "network": "sepolia",
+  "timestamp": "2025-10-23T06:51:26.666Z",
+  "deployer": "0x50F3db97582354B3724Ebb64256975F2303B2Fec",
+  "contracts": {
+    "MyToken": "0x23227DEEC13C6Cf5384dd327375322d312e64E12",
+    "AirDropProxy": "0x600C4755c70bcd280bA0a303888e733B0981CA3E",
+    "AirDropImplementation": "0xfe2411ffD7DeA66616Fd73a334431f09df28638A"
+  },
+  "airdropConfig": {
+    "merkleRoot": "0x6f508d37cb2cdb613b305bc0382b5b4772e06dc93918901d292c96bc94564fb2",
+    "maxTokenPerWallet": "10000000000000000000000",
+    "tokenName": "Capstone Token",
+    "tokenSymbol": "CPT"
+  },
+  "whitelist": [
+    {
+      "address": "0x50F3db97582354B3724Ebb64256975F2303B2Fec",
+      "amount": "10",
+      "proof": [
+        "0x75dc7f8af58bdd280d8c09283b580ee832c62b003acef4c5aea2470550315406",
+        "0x74b3233dab1dd6742f8153352cc2a746b5dfed69a1b06b2ec3bea7d84dbfebdb"
+      ],
+      "leaf": {
+        "type": "Buffer",
+        "data": [
+          178,
+          3,
+          24,
+          182,
+          79,
+          173,
+          156,
+          218,
+          12,
+          181,
+          11,
+          47,
+          45,
+          220,
+          209,
+          195,
+          85,
+          46,
+          15,
+          97,
+          47,
+          167,
+          251,
+          48,
+          67,
+          145,
+          220,
+          151,
+          67,
+          229,
+          137,
+          216
+        ]
+      }
+    },
+    {
+      "address": "0x1b5641E16e198901AC53707dA307fD610bb5F923",
+      "amount": "20",
+      "proof": [
+        "0xb20318b64fad9cda0cb50b2f2ddcd1c3552e0f612fa7fb304391dc9743e589d8",
+        "0x74b3233dab1dd6742f8153352cc2a746b5dfed69a1b06b2ec3bea7d84dbfebdb"
+      ],
+      "leaf": {
+        "type": "Buffer",
+        "data": [
+          117,
+          220,
+          127,
+          138,
+          245,
+          139,
+          221,
+          40,
+          13,
+          140,
+          9,
+          40,
+          59,
+          88,
+          14,
+          232,
+          50,
+          198,
+          43,
+          0,
+          58,
+          206,
+          244,
+          197,
+          174,
+          162,
+          71,
+          5,
+          80,
+          49,
+          84,
+          6
+        ]
+      }
+    },
+    {
+      "address": "0xCCb5d94A494dF5EFfAA168c0B2B920720eA8AaFE",
+      "amount": "30",
+      "proof": [
+        "0x55404b87c7f67c4c421d8d615f7b43ecab430a53392bcdae35ab799deadcd43b"
+      ],
+      "leaf": {
+        "type": "Buffer",
+        "data": [
+          116,
+          179,
+          35,
+          61,
+          171,
+          29,
+          214,
+          116,
+          47,
+          129,
+          83,
+          53,
+          44,
+          194,
+          167,
+          70,
+          181,
+          223,
+          237,
+          105,
+          161,
+          176,
+          107,
+          46,
+          195,
+          190,
+          167,
+          216,
+          77,
+          191,
+          235,
+          219
+        ]
+      }
+    }
+  ],
+  "etherscanLinks": {
+    "token": "https://sepolia.etherscan.io/address/0x23227DEEC13C6Cf5384dd327375322d312e64E12",
+    "airdrop": "https://sepolia.etherscan.io/address/0x600C4755c70bcd280bA0a303888e733B0981CA3E",
+    "implementation": "https://sepolia.etherscan.io/address/0xfe2411ffD7DeA66616Fd73a334431f09df28638A"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "0x50F3db97582354B3724Ebb64256975F2303B2Fec": {
+    "amount": "10",
+    "proof": [
+      "0x89fa017d8f863272e7f9c906902b900b530c638bdeaece6f9aa07f1b9a4579e5",
+      "0xa892a6fdd7779593af0dad886988787194ed6bf566592154910d2950bbf59f25"
+    ]
+  },
+  "0x1b5641E16e198901AC53707dA307fD610bb5F923": {
+    "amount": "20",
+    "proof": [
+      "0x274043559800e651214066e59f7476adee7e16f0a116ee11737b0b0bbb39dd4c",
+      "0xa892a6fdd7779593af0dad886988787194ed6bf566592154910d2950bbf59f25"
+    ]
+  },
+  "0xCCb5d94A494dF5EFfAA168c0B2B920720eA8AaFE": {
+    "amount": "30",
+    "proof": [
+      "0x7b9a0071bf83a0d9eca5b2e355b3ea9523f8d1243373cc3aa12b4da83daef541"
+    ]
+  }
+}

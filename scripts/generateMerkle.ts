@@ -1,24 +1,83 @@
 import { MerkleTree } from "merkletreejs";
 import keccak256 from "keccak256";
+import { ethers } from "ethers";
 import fs from "fs";
+import path from "path";
 
-const whitelist = [
-    "0x50F3db97582354B3724Ebb64256975F2303B2Fec",
-    "0x1b5641E16e198901AC53707dA307fD610bb5F923",
-    "0xCCb5d94A494dF5EFfAA168c0B2B920720eA8AaFE",
-];
+// Define interfaces
+interface WhitelistEntry {
+  address: string;
+  amount: string;
+}
 
-const leaves = whitelist.map(addr => keccak256(addr.toLowerCase()));
-const tree = new MerkleTree(leaves, keccak256, { sortPairs: true });
+interface MerkleProofs {
+  [address: string]: {
+    amount: string;
+    proof: string[];
+  };
+}
 
-const merkleRoot = tree.getHexRoot();
-console.log("Merkle Root:", merkleRoot);
+// Đọc whitelist từ file
+const whitelist: WhitelistEntry[] = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "../whitelist.json"), "utf8")
+);
 
-fs.writeFileSync("whitelist.json", JSON.stringify({
-  whitelist,
-  merkleRoot,
-  proofs: whitelist.map(addr => ({
-    address: addr,
-    proof: tree.getHexProof(keccak256(addr.toLowerCase())),
-  }))
-}, null, 2));
+// Tạo leaf từ address và amount
+function generateLeaf(address: string, amount: string): Buffer {
+  // Convert amount string to BigInt to ensure proper uint256 handling
+  const amountBigInt = ethers.toBigInt(amount);
+  return Buffer.from(ethers.solidityPackedKeccak256(["address", "uint256"], [address, amountBigInt]).slice(2), "hex");
+}
+
+// Tạo leaves từ whitelist
+const leaves: Buffer[] = whitelist.map(({ address, amount }) => {
+  console.log(`Processing ${address} with amount ${amount}`);
+  return generateLeaf(address, amount);
+});
+
+// Tạo Merkle Tree
+const merkleTree = new MerkleTree(leaves, keccak256, {
+  sortPairs: true,
+  hashLeaves: false,
+});
+
+// Lấy root
+const root: string = merkleTree.getHexRoot();
+
+// Tạo object chứa proofs cho mỗi address
+const proofs: MerkleProofs = {};
+whitelist.forEach(({ address, amount }) => {
+  const leaf = generateLeaf(address, amount);
+  const proof = merkleTree.getHexProof(leaf);
+  proofs[address] = {
+    amount: amount,
+    proof: proof,
+  };
+});
+
+// Lưu proofs vào file JSON
+const proofsPath = path.join(__dirname, "../merkleProofs.json");
+fs.writeFileSync(proofsPath, JSON.stringify(proofs, null, 2));
+
+// Lưu root vào file riêng
+const rootPath = path.join(__dirname, "../merkleRoot.json");
+fs.writeFileSync(rootPath, JSON.stringify({ merkleRoot: root }, null, 2));
+
+console.log("Merkle root:", root);
+console.log("Root saved to:", rootPath);
+console.log("Proofs saved to:", proofsPath);
+
+// Hàm verify proof (để test)
+function verifyProof(address: string, amount: string): boolean {
+  const leaf = generateLeaf(address, amount);
+  const proof = proofs[address].proof;
+  return merkleTree.verify(proof, leaf, root);
+}
+
+// Test verify một số address
+console.log("\nTesting some proofs:");
+const testAddresses = whitelist.slice(0, 3); // Test 3 address đầu tiên
+testAddresses.forEach(({ address, amount }) => {
+  const isValid = verifyProof(address, amount);
+  console.log(`Address ${address} (amount: ${amount}): ${isValid ? "Valid" : "Invalid"}`);
+});
