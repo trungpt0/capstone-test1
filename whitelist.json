@@ -1,0 +1,30 @@
+{
+  "whitelist": [
+    "0x50F3db97582354B3724Ebb64256975F2303B2Fec",
+    "0x1b5641E16e198901AC53707dA307fD610bb5F923",
+    "0xCCb5d94A494dF5EFfAA168c0B2B920720eA8AaFE"
+  ],
+  "merkleRoot": "0x6f508d37cb2cdb613b305bc0382b5b4772e06dc93918901d292c96bc94564fb2",
+  "proofs": [
+    {
+      "address": "0x50F3db97582354B3724Ebb64256975F2303B2Fec",
+      "proof": [
+        "0x75dc7f8af58bdd280d8c09283b580ee832c62b003acef4c5aea2470550315406",
+        "0x74b3233dab1dd6742f8153352cc2a746b5dfed69a1b06b2ec3bea7d84dbfebdb"
+      ]
+    },
+    {
+      "address": "0x1b5641E16e198901AC53707dA307fD610bb5F923",
+      "proof": [
+        "0xb20318b64fad9cda0cb50b2f2ddcd1c3552e0f612fa7fb304391dc9743e589d8",
+        "0x74b3233dab1dd6742f8153352cc2a746b5dfed69a1b06b2ec3bea7d84dbfebdb"
+      ]
+    },
+    {
+      "address": "0xCCb5d94A494dF5EFfAA168c0B2B920720eA8AaFE",
+      "proof": [
+        "0x55404b87c7f67c4c421d8d615f7b43ecab430a53392bcdae35ab799deadcd43b"
+      ]
+    }
+  ]
+}
