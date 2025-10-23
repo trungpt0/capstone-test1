@@ -1,10 +1,10 @@
 {
   "network": "sepolia",
-  "timestamp": "2025-10-23T06:51:26.666Z",
+  "timestamp": "2025-10-23T17:46:51.715Z",
   "deployer": "0x50F3db97582354B3724Ebb64256975F2303B2Fec",
   "contracts": {
-    "MyToken": "0x23227DEEC13C6Cf5384dd327375322d312e64E12",
-    "AirDropProxy": "0x600C4755c70bcd280bA0a303888e733B0981CA3E",
+    "MyToken": "0xFD0597A5Ea85dF9537a04b731D8F68f1A514B982",
+    "AirDropProxy": "0x1E1bc8cCc2ccaA713052E7f765A14D5df3abD4f4",
     "AirDropImplementation": "0xfe2411ffD7DeA66616Fd73a334431f09df28638A"
   },
   "airdropConfig": {
@@ -150,8 +150,8 @@
     }
   ],
   "etherscanLinks": {
-    "token": "https://sepolia.etherscan.io/address/0x23227DEEC13C6Cf5384dd327375322d312e64E12",
-    "airdrop": "https://sepolia.etherscan.io/address/0x600C4755c70bcd280bA0a303888e733B0981CA3E",
+    "token": "https://sepolia.etherscan.io/address/0xFD0597A5Ea85dF9537a04b731D8F68f1A514B982",
+    "airdrop": "https://sepolia.etherscan.io/address/0x1E1bc8cCc2ccaA713052E7f765A14D5df3abD4f4",
     "implementation": "https://sepolia.etherscan.io/address/0xfe2411ffD7DeA66616Fd73a334431f09df28638A"
   }
 }

@@ -21,17 +21,18 @@ contract AirDrop is Initializable, AccessControlUpgradeable, UUPSUpgradeable {
 
     /// @custom:oz-upgrades-unsafe-allow constructor
     constructor() {
-        _disableInitializers(); // QUAN TRỌNG: Vô hiệu hóa constructor cho proxy
+        _disableInitializers();
     }
 
+    // Hàm initialize thay thế constructor trong contract upgradeable
     function initialize(
         address tokenAddress, 
         bytes32 root, 
         uint256 maxAmount, 
         address admin
     ) public initializer {
-        __AccessControl_init();
-        __UUPSUpgradeable_init();
+        __AccessControl_init(); // Khởi tạo AccessControl
+        __UUPSUpgradeable_init(); // Khởi tạo UUPS upgradeability
 
         // Khởi tạo state variables thay vì dùng constructor
         token = MyToken(tokenAddress);
@@ -41,13 +42,16 @@ contract AirDrop is Initializable, AccessControlUpgradeable, UUPSUpgradeable {
         _grantRole(ADMIN_ROLE, admin);
     }
 
+    // Hàm authorize nâng cấp contract - chỉ ADMIN được thực hiện
     function _authorizeUpgrade(address newImplementation) internal override onlyRole(ADMIN_ROLE) {}
 
+    // Cập nhật merkle root - chỉ ADMIN
     function setMerkleRoot(bytes32 newRoot) external onlyRole(ADMIN_ROLE) {
         merkleRoot = newRoot;
         emit MerkleRootUpdated(newRoot);
     }
 
+    // Hàm chính để người dùng nhận airdrop
     function claim(bytes32[] calldata proof, uint256 amount) external {
         require(amount + claimed[msg.sender] <= maxTokenPerWallet, "Exceed limit");
 
@@ -60,7 +64,6 @@ contract AirDrop is Initializable, AccessControlUpgradeable, UUPSUpgradeable {
         emit AirdropClaimed(msg.sender, amount);
     }
 
-    // Thêm hàm để update maxTokenPerWallet
     function setMaxTokenPerWallet(uint256 newMax) external onlyRole(ADMIN_ROLE) {
         maxTokenPerWallet = newMax;
     }

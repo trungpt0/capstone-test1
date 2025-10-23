@@ -21,7 +21,7 @@ async function main() {
   // 2. Tạo Merkle Tree
   console.log("\n🌳 Generating Merkle Tree...");
   const leaves = whitelist.map((item: any) => 
-    keccak256(ethers.getAddress(item.address)) // Chuẩn hóa địa chỉ
+    keccak256(ethers.getAddress(item.address)) // Chuẩn hóa địa c hỉ
   );
   const tree = new MerkleTree(leaves, keccak256, { sortPairs: true });
   const merkleRoot = tree.getHexRoot();
